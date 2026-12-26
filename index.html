@@ -24,96 +24,92 @@
 				></a
 			>
 			<nav>
-				<a href="#hero">About</a>
-				<a href="#apps">Apps</a>
-				<a href="#team">Team</a>
-				<a href="#contributing">Contributing</a>
+				<a href="#hero" class="text-button">About</a>
+				<a href="#apps" class="text-button">Apps</a>
+				<a href="#faq" class="text-button">FAQ</a>
 			</nav>
 		</header>
 		<section id="hero">
 			<div id="desc">
-				<h1>No ads, no trackers, just You</h1>
+				<h1>No ads, no trackers, just <i>You</i></h1>
 				<p>
 					A collection of open source Android apps, developed with privacy in
-					mind and with a beautiful design. No need to choose between the two. 
+					mind and with a beautiful design.
 					Get them now via GitHub or F-Droid.
 				</p>
-				<span id="hero-links">
-					<a class="material-button" href="https://github.com/you-apps"
-						>Source code</a
-					>
-					<a class="material-button" href="https://liberapay.com/bnyro"
-						>Donate</a
-					>
-				</span>
+				<div id="hero-links">
+					<a class="material-button" href="https://github.com/you-apps">
+						<img src="./assets/github.svg"><span>Source code</span>
+					</a>
+					<a class="material-button" href="https://liberapay.com/bnyro">
+						<img src="./assets/donate.svg"><span>Donate</span>
+					</a>
+				</div>
 			</div>
 			<img
+				id="hero-icon"
 				src="https://raw.githubusercontent.com/you-apps/Artwork/main/app-icons/new/YouApps.svg"
 				alt="You Apps icon"
 			>
 		</section>
 		<section id="apps">
-			<h2>Apps</h2>
-			<div id="app-list"></div>
+			<h2 class="section-title">Apps</h2>
+			<div id="app-list" class="dynamic-grid"></div>
 			<noscript>Enable JavaScript to view the apps</noscript>
 		</section>
-		<section id="team">
-			<h2>Team</h2>
-			<div id="member-list"></div>
-		</section>
-		<section id="others">
-			<div id="download" class="card">
-				<h1>Downloads and Verification</h1>
-				<p>
-					The only official sources for downloading <i>You Apps</i> are
-					<i
-						>GitHub releases</i
-					>, <i>F-Droid</i>, and <i>IzzyOnDroid</i>. The download links can be
-					found in the GitHub repository of each app. Any other sources are
-					unofficial and potentially malicious!
-				</p>
-				<p>
-					If you're downloading via <i>GitHub releases</i> or
-					<i
-						>IzzyOnDroid</i
-					>, please make sure to verify the checksums of the signing
-					certificates.
-				</p>
-				<div id="checksums">
-					<span
-						>SHA-1:
-						<pre>1ea53902b793f98f034a1da7c9aaaf87eb184f18</pre>
-					</span>
-					<span
-						>SHA-256:
-						<pre
-						>b3bc73b117df5dfe38130c6c2b946852ae7088557fe8e433f0d9983a6b55cc95</pre>
-					</span>
-				</div>
-			</div>
-			<div id="contributing" class="card">
-				<h1>Contribute now!</h1>
-				<p>All contributions are very welcome!</p>
-				<ul>
-					<li>
+		<section id="faq">
+			<h2 class="section-title">FAQ</h2>
+			<div class="dynamic-grid">
+				<article class="card">
+					<h1>APK Signature</h1>
+					<p>
+						The only official download sources are
+						<i
+							>GitHub releases</i
+						>, <i>F-Droid</i>, and <i>IzzyOnDroid</i>. The download links can be
+						found in each app's GitHub repository.
+					</p>
+					<p>
+						Once downloaded, please verify the checksums of the signing
+						certificates:
+					</p>
+					<div id="checksums">
+						<span
+							>SHA-1:
+							<pre>1ea53902b793f98f034a1da7c9aaaf87eb184f18</pre>
+						</span>
+						<span
+							>SHA-256:
+							<pre
+							>b3bc73b117df5dfe38130c6c2b946852ae7088557fe8e433f0d9983a6b55cc95</pre>
+						</span>
+					</div>
+				</article>
+				<article class="card">
+					<h1>Contribute</h1>
+					<p>All contributions are very welcome!</p>
+					<p>
+						You can submit bug reports and feature requests in the
+						<a href="https://github.com/you-apps">GitHub repositories</a>.
+					</p>
+					<p>
+					If you are a developer and wish to contribute to the app, please
+						<strong>fork</strong> the project and submit a
+						<a href="https://help.github.com/articles/about-pull-requests/">pull request</a>.
+					</p>
+				</article>
+				<article class="card">
+					<h1>Get in touch</h1>
+					<p>
 						Feel free to join the
 						<a href="https://matrix.to/#/#you-apps:matrix.org">Matrix Room</a>
 						for discussions about the app.
-					</li>
-					<li>
-						Bug reports and feature requests can be submitted to
-						<a href="https://github.com/you-apps">our repository</a>
-						(please make sure to fill out all the requested information
-						properly)!
-					</li>
-					<li>
-						If you are a developer and wish to contribute to the app, please
-						<strong>fork</strong> the project and submit a <a
-							href="https://help.github.com/articles/about-pull-requests/"
-							>pull request</a
-						>.
-					</li>
-				</ul>
+					</p>
+				</article>
+				<article class="card">
+					<h1>Help with translations</h1>
+					<p>You can help translating the apps via <a href="https://hosted.weblate.org/projects/you-apps/">Weblate</a>.</p>
+				</article>
 			</div>
 		</section>
 		<footer>
@@ -145,8 +141,8 @@
 
     const fetchData = path => fetch(`https://api.github.com/orgs/you-apps/${path}`).then(res => res.json());
 
-    Promise.all([fetchData('repos'), fetchData('members')])
-      .then(([repos, members]) => {
+    fetchData('repos')
+      .then((repos) => {
         document.querySelector("#apps > div").replaceChildren(...repos
           .filter(repo => repo.name.endsWith("You") && !repo.archived)
           .sort((a, b) => b.stargazers_count - a.stargazers_count)
@@ -160,26 +156,16 @@
                 ['h3', {textContent: name}],
                 ['p', {textContent: description}]
               ],
-              ['span', {className: 'stars'},
+              ['span', {className: 'stars badge'},
                 ['img', {src: 'assets/star.svg', alt: 'Star icon'}],
                 ` ${stargazers_count}`
               ]
             )
           )
         );
-
-        document.querySelector("#team > div").replaceChildren(...members
-          .map(({login, html_url, avatar_url}) =>
-            $('a', {className: 'card', href: html_url},
-              ['img', {src: avatar_url, alt: `${login}'s avatar`}],
-              ['h3', {textContent: login}]
-            )
-          )
-        );
       })
       .catch(() => {
         document.querySelector("#apps > div").textContent = "Failed to load apps.";
-        document.querySelector("#team > div").textContent = "Failed to load team members.";
       });
   </script>
 	</body>
